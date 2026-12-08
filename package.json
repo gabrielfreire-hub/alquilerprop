@@ -1,0 +1,23 @@
+{
+  "name": "alquilaprop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Indexador estatico de alquileres residenciales en la Zona Sur del GBA",
+  "type": "module",
+  "scripts": {
+    "build:front": "node tools/minify.mjs",
+    "serve": "node tools/minify.mjs && npx --yes serve . -l 4173",
+    "scrape": "node scraper/run.js --pages=2 --min=60",
+    "scrape:geo": "node scraper/run.js --pages=2 --geo --min=60",
+    "scrape:zonaprop": "node scraper/run.js --pages=2 --only=zonaprop",
+    "scrape:demo": "node scraper/run.js --demo"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "playwright": "^1.65.2",
+    "terser": "^5.51.4"
+  }
+}
